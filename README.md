@@ -3,7 +3,7 @@
 **An AI that has to prove what it says.**
 
 myMethod is the AI-assisted development method that Cipher uses to build itself, every day, with an AI coding agent.
-It works with **Claude Code** and **Codex**.
+It is built for **Claude Code**, as a Claude Code plugin.
 
 The idea is simple. An AI coding agent is fast, but it can say "done" when it is not done. It can read your request
 in the easiest way and skip the hard part. It can call a step "compliant" with no proof. myMethod turns these habits
@@ -118,39 +118,36 @@ These are scores of our site on that day. They do not guarantee scores for your 
 Planned content. It is **not available yet**.
 
 ```
+mymethod-kit/                 # unpack it in a folder you keep: the plugin runs from there
+├── .claude-plugin/           # the catalog Claude Code installs the plugin from
+└── plugin/
+    ├── hooks/                # block commit and push without your approval
+    ├── skills/               # /mymethod:setup, plan, level, security, multiset, nr, report, doctor
+    ├── scripts/              # level, multiset, nr, secrets, report, guard, doctor
+    └── rules/                # the method, loaded at the start of every session
+
 your-project/
-├── AGENTS.md                 # the method, in one source file
-├── CLAUDE.md                 # points to AGENTS.md
-├── .claude/
-│   ├── settings.json         # hooks that block commit and push without your approval
-│   └── commands/             # commands for each step
-├── method.config.json        # your levels, sensitive paths and checks
-├── docs/method/              # the method, step by step
-├── scripts/method/
-│   ├── level                 # finds the level of a change
-│   ├── multiset              # finds lost lines
-│   ├── nr                    # runs the non-regression suite
-│   ├── secrets               # scans files and Git history for secrets
-│   └── report                # builds the final report
-├── examples/                 # example reports
-├── .github/workflows/        # optional CI workflow
-└── install.mjs               # the installer
+├── method.config.json        # made by /mymethod:setup: your levels, sensitive paths and checks
+└── .claude/settings.json     # one line turns the plugin on for this project
 ```
+
+You install the plugin with one command in your project. Nothing else is copied into your project.
 
 **The kit is 100% generic.** It contains no code, no API key and no business logic from Cipher. It is an empty,
 security-first shell that you fill with your own project.
 
 ## Installation
 
-About **15 minutes**. It is not a one-click install: you run the installer, then you fill in `method.config.json`
-(your sensitive paths, your test commands) and read the short guide.
+About **15 minutes**. It is not a one-click install: you run one install command, then `/mymethod:setup` proposes your
+`method.config.json` (your sensitive paths, your test commands), you check it, and you read the short guide.
 
 ## Limits
 
 - **No AI obeys 100% of its instructions.** The method makes mistakes visible and stops them before a commit. It does
   not make them impossible.
-- **Codex has no hooks.** On Claude Code, hooks block a commit or a push until you approve it. On Codex, this rule is an
-  instruction only: the agent can still break it.
+- **Built for Claude Code.** Hooks block a commit or a push until you approve it. Other coding agents are not
+  supported in this version.
+- **Keep the kit folder.** The plugin runs from it. If you delete it, the hooks stop.
 - **The scripts are in JavaScript.** You need Node.js, whatever the language of your project.
 - The method costs time: more checks, more reports. It pays off on code where a mistake is expensive.
 
